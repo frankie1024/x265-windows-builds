@@ -46,7 +46,9 @@ jobs:
           if [ -n "${INPUT_TAG:-}" ]; then
             tag="$INPUT_TAG"
           else
-            tag="$(curl --fail --silent --show-error \
+            tag="$(curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
               'https://api.github.com/repos/Multicorewareinc/x265/releases/latest' \
               | jq -r '.tag_name')"
           fi
